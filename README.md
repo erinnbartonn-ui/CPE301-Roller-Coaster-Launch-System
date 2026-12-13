@@ -73,4 +73,5 @@ The final project report contains the system schematic, component list, state di
 ## Demonstration Video
 
 https://drive.google.com/file/d/1aqHe15NvNMcNvUJVTcdoWYr5m_udi4yD/view?usp=drivesdk
+https://drive.google.com/file/d/1U_u0kBSePdDxRwr9bspmZQHobgfvH0iG/view?usp=drivesdk
 
