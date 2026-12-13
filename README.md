@@ -10,7 +10,7 @@ University of Nevada, Reno
 ### Team Members
 - Erin Barton
 - Greyson Will
-- Retuz (insert full name)
+- Retuz Ahmed
 
 ## Project Overview
 
