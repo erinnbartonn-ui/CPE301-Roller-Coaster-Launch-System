@@ -7,6 +7,7 @@ Project: Roller Coaster Electromagnetic Launch System
 Microcontroller: ATmega2560 (Arduino Mega)
 
 Group Name: Group 50
+Team Members: Erin Barton, Greyson Will, Retuz Ahmed
 
 6 Coils
 6 Hall Effect Sensors
@@ -18,7 +19,6 @@ Register-Level Programming
 #include <Arduino.h>
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include <util/delay.h>
 #include <Wire.h>
 #include <RTClib.h>
 
@@ -589,6 +589,38 @@ void updateLEDs() {
 }
 
 // ================================================
+// REGISTER-LEVEL TIMER1 WAITS (LCD timing only)
+// Normal mode, prescaler 8 -> 0.5 us per tick
+// ================================================
+
+void timer1_init() {
+
+  TCCR1A = 0;
+
+  TCCR1B = (1 << CS11);
+}
+
+void wait_us(uint16_t us) {
+
+  uint16_t start = TCNT1;
+
+  uint16_t ticks = us * 2;
+
+  while ((uint16_t)(TCNT1 - start) < ticks) {
+  }
+}
+
+void wait_ms(uint16_t ms) {
+
+  while (ms > 0) {
+
+    wait_us(1000);
+
+    ms--;
+  }
+}
+
+// ================================================
 // REGISTER-LEVEL LCD
 // HD44780 16x2, 4-bit mode
 //
@@ -623,11 +655,11 @@ void LCD_nibble(uint8_t value) {
 
   PORTC |= (1 << PC6);
 
-  _delay_us(1);
+  wait_us(1);
 
   PORTC &= ~(1 << PC6);
 
-  _delay_us(50);
+  wait_us(50);
 }
 
 void LCD_send(uint8_t value, bool data) {
@@ -653,7 +685,7 @@ void LCD_command(uint8_t command) {
   if (command == 0x01 ||
       command == 0x02) {
 
-    _delay_ms(2);
+    wait_ms(2);
   }
 }
 
@@ -717,13 +749,13 @@ void LCD_init() {
 
   PORTC &= ~0b11111100;
 
-  _delay_ms(50);
+  wait_ms(50);
 
   LCD_nibble(0x03);
-  _delay_ms(5);
+  wait_ms(5);
 
   LCD_nibble(0x03);
-  _delay_us(150);
+  wait_us(150);
 
   LCD_nibble(0x03);
   LCD_nibble(0x02);
@@ -787,7 +819,10 @@ void updateLCD() {
 
       LCD_cursor(0, 1);
 
-      LCD_print("Press RESET");
+      LCD_print("ADC:");
+      LCD_number(adcValue);
+
+      LCD_print(" RESET");
 
       break;
   }
@@ -1092,7 +1127,7 @@ void checkDisplayTimer() {
     return;
   }
 
-  if (state != IDLE && state != ACTIVE) {
+  if (state == OFF) {
 
     return;
   }
@@ -1127,6 +1162,10 @@ void checkDisplayTimer() {
     } else if (state == ACTIVE) {
 
       UART_line("ACTIVE");
+
+    } else if (state == ERROR) {
+
+      UART_line("ERROR");
     }
   }
 }
@@ -1144,6 +1183,8 @@ void setup() {
   UART_init();
 
   ADC_init();
+
+  timer1_init();
 
   LCD_init();
 
@@ -1267,7 +1308,14 @@ void loop() {
 
   bool resetReading = !resetPressed();
 
-  if (previousReset && !resetReading) {
+  if (previousReset && !resetReading && state == OFF) {
+
+    refreshRTC();
+
+    logEvent("RESET ignored - System OFF");
+  }
+
+  if (previousReset && !resetReading && state != OFF) {
 
     if (activeCoil >= 0) {
 
@@ -1275,6 +1323,12 @@ void loop() {
     }
 
     resetVariables();
+
+    adcValue = readPotentiometer();
+
+    launchEnabled =
+      adcValue >= ADC_ENABLE &&
+      adcValue < ADC_MAX;
 
     changeState(IDLE);
 
@@ -1365,6 +1419,15 @@ void loop() {
   if (state == OFF || state == ERROR) {
 
     allCoilsOff();
+
+    // Keep the 60-second sensor update running in ERROR
+
+    if (state == ERROR) {
+
+      adcValue = readPotentiometer();
+
+      checkDisplayTimer();
+    }
 
     return;
   }
