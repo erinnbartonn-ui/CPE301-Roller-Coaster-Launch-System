@@ -27,7 +27,7 @@ This project implements an electromagnetic roller coaster launch system using an
 - Four state indicator LEDs
 - Potentiometer-controlled coil activation duration
 - 16x2 LCD display
-- Periodic LCD updates at 60-second intervals in IDLE
+- Periodic LCD updates at 60-second intervals in IDLE, ACTIVE, and ERROR
 - DS3231 real-time clock
 - Timestamped UART event logging
 - Sensor fault detection and error recovery
@@ -41,6 +41,7 @@ This project implements an electromagnetic roller coaster launch system using an
 | A3144 Hall effect sensors | 6 |
 | MOSFETs | 6 |
 | Flyback diodes | 6 |
+| Resistors (330 Ω ×6, 10 kΩ ×6, 220 Ω ×4) | 16 |
 | Push buttons | 3 |
 | LEDs | 4 |
 | Potentiometers | 2 |
@@ -68,10 +69,11 @@ This project implements an electromagnetic roller coaster launch system using an
 
 ## Project Documentation
 
-The final project report contains the system schematic, component list, state diagram, experimental results, environmental and energy impact analysis, and conclusion.
+CPE301_Group50_Final_Project_Report.pdf contains the system schematic, component list, state diagram, experimental results, environmental and energy impact analysis, and conclusion.
 
 ## Demonstration Video
 
-https://drive.google.com/file/d/1aqHe15NvNMcNvUJVTcdoWYr5m_udi4yD/view?usp=drivesdk
-https://drive.google.com/file/d/1U_u0kBSePdDxRwr9bspmZQHobgfvH0iG/view?usp=drivesdk
+Part 1: https://drive.google.com/file/d/1aqHe15NvNMcNvUJVTcdoWYr5m_udi4yD/view
+Part 2: https://drive.google.com/file/d/1U_u0kBSePdDxRwr9bspmZQHobgfvH0iG/view 
+
 
