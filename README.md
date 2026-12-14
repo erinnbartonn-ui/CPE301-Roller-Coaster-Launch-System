@@ -69,11 +69,12 @@ This project implements an electromagnetic roller coaster launch system using an
 
 ## Project Documentation
 
-CPE301_Group50_Final_Project_Report.pdf contains the system schematic, component list, state diagram, experimental results, environmental and energy impact analysis, and conclusion.
+CPE301_Group50_Final_Project_Report.pdf, which is in the submission, contains the system schematic, component list, state diagram, experimental results, environmental and energy impact analysis, and conclusion.
 
 ## Demonstration Video
 
 Part 1: https://drive.google.com/file/d/1aqHe15NvNMcNvUJVTcdoWYr5m_udi4yD/view
+
 Part 2: https://drive.google.com/file/d/1U_u0kBSePdDxRwr9bspmZQHobgfvH0iG/view 
 
 
